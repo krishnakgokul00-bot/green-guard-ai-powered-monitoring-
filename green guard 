@@ -1,0 +1,451 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GREEN GUARD ULTIMATE V4</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --bg:#030b07;
+ --panel:#0b1911;
+ --green:#65ff9a;
+ --green2:#20d878;
+ --muted:#91aa9a;
+ --border:rgba(101,255,154,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+ background:var(--bg);color:#effff4;
+ font-family:'Outfit',sans-serif;
+ padding:18px 15px 100px;
+ overflow-x:hidden;
+}
+body:before{
+ content:"";position:fixed;
+ width:300px;height:300px;
+ background:#0dff7830;filter:blur(110px);
+ top:0;left:-100px;z-index:-1;
+}
+body:after{
+ content:"";position:fixed;
+ width:260px;height:260px;
+ background:#00aaff16;filter:blur(110px);
+ bottom:0;right:-100px;z-index:-1;
+}
+header{
+ display:flex;justify-content:space-between;
+ align-items:center;margin-bottom:25px;
+}
+.logo{display:flex;align-items:center;gap:11px}
+.logo-icon{
+ width:43px;height:43px;border-radius:14px;
+ display:grid;place-items:center;
+ color:#04140a;background:var(--green);
+ font-size:19px;font-weight:800;
+ font-family:Orbitron;
+ box-shadow:0 0 23px #65ff9a65;
+}
+.logo h2{font-family:Orbitron;font-size:14px;letter-spacing:1px}
+.logo small{color:var(--green);font-size:9px;letter-spacing:2px}
+.profile{
+ width:39px;height:39px;border:1px solid var(--border);
+ border-radius:50%;display:grid;place-items:center;
+ color:var(--green);font-size:18px;
+}
+.hero{
+ position:relative;overflow:hidden;
+ padding:23px 19px;border:1px solid var(--border);
+ border-radius:23px;margin-bottom:25px;
+ background:linear-gradient(135deg,#123321,#07120c 75%);
+}
+.hero:after{
+ content:"✦";position:absolute;right:18px;top:10px;
+ font-size:100px;color:#65ff9a10;
+}
+.tag{color:var(--green);font-size:9px;letter-spacing:2px;font-weight:700}
+.hero h1{
+ font-family:Orbitron;font-size:24px;
+ line-height:1.5;margin:15px 0 9px;
+}
+.hero h1 span{color:var(--green)}
+.hero p{font-size:12px;color:#b1c8b8;line-height:1.7}
+.primary{
+ margin-top:18px;padding:12px 17px;
+ border:0;border-radius:10px;background:var(--green);
+ color:#04140a;font-weight:800;cursor:pointer;
+}
+.scanline{
+ height:2px;width:100%;margin-top:20px;
+ background:linear-gradient(90deg,transparent,var(--green),transparent);
+ box-shadow:0 0 12px var(--green);
+ animation:scan 3s infinite linear;
+}
+@keyframes scan{
+ 0%{transform:translateX(-50%)}
+ 100%{transform:translateX(50%)}
+}
+.stats{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:9px;margin:18px 0 27px;
+}
+.stat{
+ background:#0b1a11;border:1px solid var(--border);
+ padding:13px 7px;border-radius:14px;text-align:center;
+}
+.stat strong{display:block;color:var(--green);font-family:Orbitron;font-size:19px}
+.stat small{font-size:9px;color:var(--muted)}
+.section-title{
+ display:flex;justify-content:space-between;
+ align-items:center;margin:26px 0 14px;
+}
+.section-title h2{font-family:Orbitron;font-size:13px;letter-spacing:.4px}
+.section-title span{font-size:9px;color:var(--green);letter-spacing:1px}
+.overview{
+ display:grid;grid-template-columns:1fr 1fr;gap:11px;
+}
+.card{
+ position:relative;overflow:hidden;
+ background:linear-gradient(145deg,#102219,#08120d);
+ border:1px solid var(--border);
+ border-radius:17px;padding:14px 12px;
+ min-height:165px;transition:.2s;
+}
+.card:active{transform:scale(.97)}
+.card:before{
+ content:"";position:absolute;
+ width:70px;height:70px;border-radius:50%;
+ background:#65ff9a0b;right:-30px;top:-30px;
+}
+.card-icon{
+ width:38px;height:38px;border-radius:12px;
+ background:#65ff9a13;display:grid;
+ place-items:center;font-size:21px;margin-bottom:12px;
+}
+.card h3{font-size:12px;font-weight:600;margin-bottom:6px}
+.card p{font-size:10px;color:var(--muted);line-height:1.5;min-height:30px}
+.status{
+ display:inline-block;margin-top:10px;
+ border:1px solid #ffcc5540;color:#ffcc70;
+ background:#ffcc5510;padding:5px 7px;
+ border-radius:20px;font-size:8px;
+}
+.status.ready{color:var(--green);border-color:#65ff9a50;background:#65ff9a12}
+.card button{
+ display:block;margin-top:11px;border:0;
+ background:transparent;color:var(--green);
+ font-size:10px;font-weight:700;cursor:pointer;
+}
+.feature{
+ padding:17px;border-radius:17px;
+ background:linear-gradient(130deg,#143522,#09140d);
+ border:1px solid var(--border);margin-top:11px;
+}
+.feature h3{font-family:Orbitron;font-size:12px}
+.feature p{font-size:11px;color:var(--muted);margin-top:8px;line-height:1.6}
+.feature button{
+ margin-top:13px;padding:10px 14px;
+ background:var(--green);border:0;
+ border-radius:9px;font-weight:700;cursor:pointer;
+}
+.info-panel{
+ background:#0b1b12;border:1px solid var(--border);
+ border-radius:17px;padding:16px;margin-top:20px;
+}
+.info-panel h3{font-family:Orbitron;font-size:12px;margin-bottom:12px}
+.info-row{
+ display:flex;justify-content:space-between;
+ gap:8px;padding:11px 0;
+ border-bottom:1px solid #ffffff0d;font-size:11px;
+}
+.info-row:last-child{border:0}
+.pending{color:#ffca70}
+.online{color:var(--green)}
+.bottom{
+ position:fixed;bottom:0;left:0;width:100%;
+ display:flex;justify-content:space-around;
+ background:#07110bf2;border-top:1px solid var(--border);
+ padding:12px 5px calc(12px + env(safe-area-inset-bottom));
+ backdrop-filter:blur(15px);z-index:5;
+}
+.bottom a{
+ color:#8ca99a;text-decoration:none;
+ font-size:9px;text-align:center;
+}
+.bottom a span{display:block;font-size:19px;margin-bottom:4px}
+.bottom a.active{color:var(--green)}
+.modal-bg{
+ display:none;position:fixed;inset:0;
+ background:#000c;z-index:20;
+ align-items:center;justify-content:center;padding:20px;
+}
+.modal{
+ width:100%;max-width:360px;
+ background:#102219;border:1px solid var(--green);
+ border-radius:20px;padding:23px;
+ box-shadow:0 0 35px #65ff9a30;
+}
+.modal h2{font-family:Orbitron;font-size:15px;color:var(--green)}
+.modal p{color:#b4cabb;font-size:13px;line-height:1.7;margin:15px 0}
+.modal button{
+ background:var(--green);border:0;
+ padding:11px 18px;border-radius:9px;font-weight:700;
+}
+footer{text-align:center;color:#668374;font-size:9px;line-height:1.8;margin:27px 0}
+@media(min-width:600px){
+ body{max-width:750px;margin:auto}
+ .overview{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">
+  <div class="logo-icon">GG</div>
+  <div>
+   <h2>GREEN GUARD</h2>
+   <small>SMART AGRICULTURE AI</small>
+  </div>
+ </div>
+ <div class="profile">◉</div>
+</header>
+
+<section class="hero">
+ <div class="tag">NEXT GENERATION AGRICULTURE</div>
+ <h1>SMARTER FARMING.<br><span>GREENER FUTURE.</span></h1>
+ <p>One System, Every Plant, Smarter Farming.<br>
+ Intelligent plant monitoring and agricultural technology.</p>
+ <button class="primary" onclick="showInfo('GREEN GUARD SYSTEM','Welcome to Green Guard Ultimate V4. Your smart agriculture dashboard is ready. Connect compatible sensors and services to activate real monitoring.')">LAUNCH SYSTEM ↗</button>
+ <div class="scanline"></div>
+</section>
+
+<div class="stats">
+ <div class="stat"><strong>18</strong><small>FEATURES</small></div>
+ <div class="stat"><strong>08</strong><small>SENSOR MODULES</small></div>
+ <div class="stat"><strong>AI</strong><small>PLANT SYSTEM</small></div>
+</div>
+
+<div class="section-title" id="sensors">
+ <h2>SENSORS OVERVIEW</h2><span>8 MODULES</span>
+</div>
+
+<section class="overview">
+
+ <div class="card">
+  <div class="card-icon">🌱</div>
+  <h3>Seed Quality</h3>
+  <p>Seed quality and germination assessment.</p>
+  <span class="status">NOT CONNECTED</span>
+  <button onclick="showInfo('Seed Quality Checking','Designed to assess seed quality and germination potential using suitable testing methods and image or sensor analysis.')">EXPLORE →</button>
+ </div>
+
+ <div class="card">
+  <div class="card-icon">💧</div>
+  <h3>Water Quality</h3>
+  <p>Water condition and quality monitoring.</p>
+  <span class="status">NOT CONNECTED</span>
+  <button onclick="showInfo('Water Quality Checking','Designed for water-quality monitoring using suitable pH, turbidity and other compatible probes.')">EXPLORE →</button>
+ </div>
+
+ <div class="card">
+  <div class="card-icon">☀️</div>
+  <h3>Sunlight Detection</h3>
+  <p>Sunlight intensity and exposure tracking.</p>
+  <span class="status">NOT CONNECTED</span>
+  <button onclick="showInfo('Sunlight Detection','Measures light intensity using a compatible light sensor and helps evaluate sunlight exposure for plants.')">EXPLORE →</button>
+ </div>
+
+ <div class="card">
+  <div class="card-icon">🌍</div>
+  <h3>Soil Fertility</h3>
+  <p>Soil nutrient and fertility assessment.</p>
+  <span class="status">NOT CONNECTED</span>
+  <button onclick="showInfo('Soil Fertility','Designed to assess soil fertility using suitable nutrient testing equipment and compatible soil sensors.')">EXPLORE →</button>
+ </div>
+
+ <div class="card">
+  <div class="card-icon">🍂</div>
+  <h3>Soil Organic Matter</h3>
+  <p>Organic matter and soil health analysis.</p>
+  <span class="status">NOT CONNECTED</span>
+  <button onclick="showInfo('Soil Organic Matter','Designed to estimate or test soil organic matter using appropriate soil testing methods.')">EXPLORE →</button>
+ </div>
+
+ <div class="card">
+  <div class="card-icon">🌊</div>
+  <h3>Flood Prevention</h3>
+  <p>Flood-risk monitoring and early warning.</p>
+  <span class="status">NOT CONNECTED</span>
+  <button onclick="showInfo('Flood Prevention','Monitors water and environmental conditions to support early flood-risk alerts. It cannot guarantee flood prevention.')">EXPLORE →</button>
+ </div>
+
+ <div class="card">
+  <div class="card-icon">📡</div>
+  <h3>Soil Erosion Radar</h3>
+  <p>Radar-based terrain and erosion monitoring.</p>
+  <span class="status">INTEGRATION PENDING</span>
+  <button onclick="showInfo('Soil Erosion Radar','A planned radar-based system to observe terrain changes and identify possible soil erosion. Requires suitable radar hardware and processing.')">EXPLORE →</button>
+ </div>
+
+ <div class="card">
+  <div class="card-icon">📊</div>
+  <h3>Water Level</h3>
+  <p>Water level tracking and alert support.</p>
+  <span class="status">NOT CONNECTED</span>
+  <button onclick="showInfo('Water Level Monitoring','Designed to monitor tank, field or nearby water levels using a compatible level sensor and configured alerts.')">EXPLORE →</button>
+ </div>
+
+</section>
+
+<div class="section-title" id="plants">
+ <h2>PLANT INTELLIGENCE</h2><span>AI SYSTEM</span>
+</div>
+
+<div class="feature">
+ <h3>🥥 COCONUT HEALTH MONITOR</h3>
+ <p>Primary research focus: coconut tree health monitoring. Designed to support observation of coconut plant health and condition.</p>
+ <button onclick="showInfo('Coconut Health Monitor','The primary research focus of Green Guard is coconut tree health monitoring. Real analysis requires suitable sensors, images or a validated AI model.')">OPEN MODULE →</button>
+</div>
+
+<div class="feature">
+ <h3>🌿 UNIVERSAL PLANT MONITOR</h3>
+ <p>Future expansion to compatible agricultural plants and trees through one intelligent monitoring system.</p>
+ <button onclick="showInfo('Universal Plant Monitor','Designed for future expansion to multiple compatible agricultural plants and trees.')">OPEN MODULE →</button>
+</div>
+
+<div class="feature">
+ <h3>🧠 AI DISEASE DETECTION</h3>
+ <p>Plant disease identification concept using image analysis and AI technology.</p>
+ <button onclick="showInfo('AI Disease Detection','Requires a trained AI model and image-processing integration. This prototype does not diagnose plant diseases yet.')">OPEN MODULE →</button>
+</div>
+
+<div class="section-title">
+ <h2>SMART FARMING TOOLS</h2><span>FUTURE READY</span>
+</div>
+
+<section class="overview">
+
+ <div class="card">
+  <div class="card-icon">🌦️</div>
+  <h3>Weather Monitoring</h3>
+  <p>Weather condition and forecast information.</p>
+  <span class="status">INTEGRATION PENDING</span>
+  <button onclick="showInfo('Weather Monitoring','Weather monitoring and forecast integration can provide useful environmental information for farming.')">EXPLORE →</button>
+ </div>
+
+ <div class="card">
+  <div class="card-icon">🚿</div>
+  <h3>Smart Irrigation</h3>
+  <p>Intelligent irrigation recommendations.</p>
+  <span class="status">INTEGRATION PENDING</span>
+  <button onclick="showInfo('Smart Irrigation','Designed to recommend irrigation based on soil moisture, plant requirements and environmental conditions.')">EXPLORE →</button>
+ </div>
+
+ <div class="card">
+  <div class="card-icon">🧪</div>
+  <h3>Fertilizer Recommendation</h3>
+  <p>Soil-based fertilizer guidance.</p>
+  <span class="status">INTEGRATION PENDING</span>
+  <button onclick="showInfo('Fertilizer Recommendation','Requires soil test results and suitable crop nutrient recommendations to provide reliable guidance.')">EXPLORE →</button>
+ </div>
+
+ <div class="card">
+  <div class="card-icon">📁</div>
+  <h3>Farm History</h3>
+  <p>Farm records and monitoring reports.</p>
+  <span class="status">INTEGRATION PENDING</span>
+  <button onclick="showInfo('Farm History & Reports','A planned feature for storing farm observations, sensor readings and reports over time.')">EXPLORE →</button>
+ </div>
+
+ <div class="card">
+  <div class="card-icon">🔬</div>
+  <h3>Disease History</h3>
+  <p>Previous plant disease analysis records.</p>
+  <span class="status">INTEGRATION PENDING</span>
+  <button onclick="showInfo('Disease Detection History','Designed to store previous plant image analysis and disease detection records after AI integration.')">EXPLORE →</button>
+ </div>
+
+ <div class="card">
+  <div class="card-icon">🌐</div>
+  <h3>Language Settings</h3>
+  <p>Malayalam and English interface support.</p>
+  <span class="status ready">AVAILABLE</span>
+  <button onclick="toggleLanguage()">SWITCH LANGUAGE →</button>
+ </div>
+
+ <div class="card">
+  <div class="card-icon">🚨</div>
+  <h3>Emergency Alerts</h3>
+  <p>Alert setup for important farm conditions.</p>
+  <span class="status">SETUP PENDING</span>
+  <button onclick="showInfo('Emergency Alert Setup','SMS or app notifications can be integrated for configured flood, water-level and other important alerts. This preview does not send alerts.')">EXPLORE →</button>
+ </div>
+
+</section>
+
+<div class="section-title">
+ <h2>SYSTEM STATUS</h2><span>OVERVIEW</span>
+</div>
+
+<section class="info-panel">
+ <h3>◈ GREEN GUARD SYSTEM</h3>
+ <div class="info-row"><span>App Interface</span><span class="online">ONLINE</span></div>
+ <div class="info-row"><span>Sensor Network</span><span class="pending">NOT CONNECTED</span></div>
+ <div class="info-row"><span>AI Engine</span><span class="pending">INTEGRATION PENDING</span></div>
+ <div class="info-row"><span>Radar System</span><span class="pending">INTEGRATION PENDING</span></div>
+ <div class="info-row"><span>Emergency Alerts</span><span class="pending">SETUP PENDING</span></div>
+</section>
+
+<footer>
+ GREEN GUARD © 2026<br>
+ ONE SYSTEM. EVERY PLANT. SMARTER FARMING.<br>
+ FUTURE OF SMART AGRICULTURE
+</footer>
+
+<nav class="bottom">
+ <a href="#" class="active"><span>⌂</span>HOME</a>
+ <a href="#sensors"><span>⌁</span>SENSORS</a>
+ <a href="#plants"><span>♧</span>PLANTS</a>
+ <a href="#" onclick="showInfo('Settings','Device configuration, account settings and preferences will be added in a future version.')"><span>⚙</span>SETTINGS</a>
+</nav>
+
+<div class="modal-bg" id="modal">
+ <div class="modal">
+  <h2 id="modalTitle">MODULE</h2>
+  <p id="modalText"></p>
+  <button onclick="closeInfo()">CLOSE</button>
+ </div>
+</div>
+
+<script>
+function showInfo(title,text){
+ document.getElementById("modalTitle").innerText=title;
+ document.getElementById("modalText").innerText=text;
+ document.getElementById("modal").style.display="flex";
+}
+function closeInfo(){
+ document.getElementById("modal").style.display="none";
+}
+document.getElementById("modal").addEventListener("click",function(e){
+ if(e.target===this)closeInfo();
+});
+
+let malayalam=false;
+function toggleLanguage(){
+ malayalam=!malayalam;
+ showInfo(
+  malayalam?"ഭാഷാ ക്രമീകരണം":"Language Settings",
+  malayalam?
+  "മലയാളം ഭാഷാ പിന്തുണ തിരഞ്ഞെടുത്തു. പൂർണ്ണമായ മലയാളം വിവർത്തനം അടുത്ത പതിപ്പിൽ ചേർക്കാം.":
+  "English language selected. Full interface translation can be added in the next update."
+ );
+}
+</script>
+
+</body>
+</html>
